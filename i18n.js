@@ -29,6 +29,9 @@
     if (!supported.includes(next)) return;
     language = next;
     document.documentElement.lang = next;
+    document.querySelectorAll('img[data-play-badge]').forEach(image => {
+      image.src = `assets/google-play-${next}.png`;
+    });
     textNodes.forEach(({node,source,leading,trailing}) => { node.nodeValue = leading + t(source) + trailing; });
     attributes.forEach(({element,attribute,source}) => element.setAttribute(attribute, t(source)));
     document.querySelector('#language-code').textContent = next.toUpperCase();
