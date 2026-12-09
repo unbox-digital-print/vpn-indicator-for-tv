@@ -35,7 +35,7 @@
     document.querySelector('#language-flag').src = `assets/flags/${next}.svg`;
     document.querySelectorAll('[data-language]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.language === next)));
     document.querySelector('.language-menu').open = false;
-    const description = t('Dein VPN-Status. Direkt im Bild. Kostenloser APK-Download für Fire TV, Android TV und Google TV.');
+    const description = t('Dein VPN-Status direkt im Bild. VPN Indicator for TV für Android TV und Google TV ist bei Google Play verfügbar.');
     document.querySelector('meta[name="description"]').content = description;
     document.querySelector('meta[property="og:description"]').content = description;
     if (remember) {

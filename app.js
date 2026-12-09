@@ -71,30 +71,6 @@ testButton.addEventListener('click', () => {
   restoreTimer = setTimeout(restoreDemo, 7500);
 });
 
-const tabs = [...document.querySelectorAll('[role="tab"]')];
-function showInstall(platform, focus = false) {
-  tabs.forEach(tab => {
-    const selected = tab.id === `tab-${platform}`;
-    tab.setAttribute('aria-selected', String(selected));
-    tab.tabIndex = selected ? 0 : -1;
-    document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
-    if (selected && focus) tab.focus();
-  });
-}
-tabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => showInstall(tab.id.replace('tab-', '')));
-  tab.addEventListener('keydown', event => {
-    let next;
-    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') next = tabs[(index + 1) % tabs.length];
-    if (event.key === 'Home') next = tabs[0];
-    if (event.key === 'End') next = tabs[tabs.length - 1];
-    if (next) { event.preventDefault(); showInstall(next.id.replace('tab-', ''), true); }
-  });
-});
-document.querySelectorAll('[data-show-install]').forEach(link => {
-  link.addEventListener('click', () => showInstall(link.dataset.showInstall));
-});
-
 // Enable only with the owner's verified public recipient URLs.
 // Direct links keep third-party payment scripts off the landing page.
 fetch('support.json', {cache: 'no-cache'})
